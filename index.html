@@ -2,6 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الشروط والأحكام | Terms & Conditions</title>
 
 <style>
@@ -70,20 +71,150 @@
         font-size: 16px;
         cursor: pointer;
     }
+
+    /* ===== Language switcher (Arabic / English) ===== */
+    .lang-toggle {
+        display: none;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .lang-toggle button {
+        font-size: 16px;
+        padding: 8px 28px;
+        cursor: pointer;
+        border: 1px solid #333;
+        background-color: #fff;
+        color: #333;
+        border-radius: 6px;
+    }
+
+    .lang-toggle button.active {
+        background-color: #333;
+        color: #fff;
+    }
+
+    .lang-toggle button:hover {
+        background-color: #555;
+        color: #fff;
+    }
+
+    /* ===== English version formatting ===== */
+    #english {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 1.7;
+        text-align: left;
+    }
+
+    #english .en-title {
+        text-align: center;
+        font-size: 22px;
+        margin: 10px 0 10px;
+    }
+
+    #english .en-company {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    #english .en-h {
+        font-size: 18px;
+        margin: 30px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    #english .en-sub {
+        font-size: 16px;
+        margin: 22px 0 8px;
+    }
+
+    #english p {
+        margin: 8px 0;
+    }
+
+    #english ol,
+    #english ul {
+        margin: 8px 0;
+        padding-left: 26px;
+    }
+
+    #english li {
+        margin-bottom: 8px;
+    }
+
+    .en-table-wrap {
+        overflow-x: auto;
+        margin: 12px 0;
+    }
+
+    .en-table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    .en-table th,
+    .en-table td {
+        border: 1px solid #999;
+        padding: 8px 10px;
+        text-align: left;
+    }
+
+    .en-table th {
+        background: #eee;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 15px;
+        }
+    }
 </style>
 
 <script>
     function showLang(lang) {
         document.getElementById("lang-select").style.display = "none";
-        document.getElementById(lang).style.display = "block";
+        document.getElementById("arabic").style.display = lang === "arabic" ? "block" : "none";
+        document.getElementById("english").style.display = lang === "english" ? "block" : "none";
+        document.getElementById("lang-toggle").style.display = "flex";
+        document.getElementById("btn-arabic").className = lang === "arabic" ? "active" : "";
+        document.getElementById("btn-english").className = lang === "english" ? "active" : "";
+        document.documentElement.lang = lang === "arabic" ? "ar" : "en";
+        document.documentElement.dir = lang === "arabic" ? "rtl" : "ltr";
+        window.scrollTo(0, 0);
     }
 
     function goBack() {
         document.getElementById("arabic").style.display = "none";
         document.getElementById("english").style.display = "none";
+        document.getElementById("lang-toggle").style.display = "none";
         document.getElementById("lang-select").style.display = "block";
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "ltr";
     }
+
+    function loadEnglishTerms() {
+        var parts = window.TERMS_EN_PARTS || [];
+        var html = "";
+        for (var i = 1; i < parts.length; i++) {
+            if (parts[i]) { html += parts[i]; }
+        }
+        if (!html) {
+            html = "<p>The English text could not be loaded. Please refresh the page.</p>";
+        }
+        document.getElementById("english-terms").innerHTML = html;
+    }
+
+    document.addEventListener("DOMContentLoaded", loadEnglishTerms);
 </script>
+<script src="english/terms-en-part1.js"></script>
+<script src="english/terms-en-part2.js"></script>
+<script src="english/terms-en-part3.js"></script>
+<script src="english/terms-en-part4.js"></script>
 </head>
 
 <body>
@@ -95,6 +226,12 @@
         <h1>Choose Language | اختر اللغة</h1>
         <button onclick="showLang('arabic')">عربي</button>
         <button onclick="showLang('english')">English</button>
+    </div>
+
+    <!-- زر التبديل بين اللغتين | Language switcher -->
+    <div id="lang-toggle" class="lang-toggle" dir="ltr">
+        <button id="btn-arabic" onclick="showLang('arabic')">عربي</button>
+        <button id="btn-english" onclick="showLang('english')">English</button>
     </div>
 
     <!-- المحتوى العربي -->
@@ -714,54 +851,14 @@
     <!-- المحتوى الإنجليزي -->
     <div id="english" class="content" dir="ltr">
         <div class="company">
-            Sultan Abu Hilal Factory Company  
+            Sultan Saleh Abu Hilal Marble and Stone Factory Company
             <br>
-            CR: 2050077578
+            Commercial Registration No.: 2050077578
         </div>
 
         <h2>Terms and Conditions</h2>
 
-        <div class="terms">
-The client’s signature, or initiation of ordering, payment, or execution, constitutes an explicit and final acceptance of all terms and conditions stated below, without any objection thereafter. These terms are binding on both parties.
-
-1. Scope of Work  
-The company is committed to supplying and installing marble and granite according to the specifications agreed upon in writing only. Any work, modifications, or additions not explicitly stated in the quotation or contract shall be considered additional work and priced separately. The company is not responsible for any verbal agreements or promises not documented in writing.
-
-2. Prices and Payment  
-The approved prices are those stated in the quotation or contract and do not include any additional work unless explicitly mentioned.  
-The client must pay the agreed-upon down payment before the start of supply, fabrication, or installation.  
-Work will not begin or continue if the client delays payment for any reason.  
-The company reserves the right to suspend work temporarily or permanently in case of non-payment, without any liability.  
-If the client delays payment after work has begun, the company may impose late fees or claim compensation for resulting losses.
-
-3. Materials and Products  
-Marble and granite are natural materials. The client acknowledges that natural variations may occur. No objections are accepted after fabrication or installation.
-
-4. Execution and Installation  
-The client must ensure the site is fully prepared before installation.  
-Delays caused by site issues are not the company’s responsibility.
-
-5. Inspection and Claims  
-Inspection occurs upon completion. Any use constitutes final acceptance.
-
-6. Cancellation and Returns  
-Refunds and deductions apply exactly as stated in the Arabic version without exception.
-
-7. Warranty and Liability  
-Warranty covers installation only.
-
-8. Force Majeure  
-The company is not responsible for delays beyond its control.
-
-9. Jurisdiction  
-These terms are governed by the laws of Saudi Arabia.
-
-10. General Provisions  
-These terms are final and binding.
-
-Acknowledgment  
-I acknowledge full acceptance of these terms without reservation.
-        </div>
+        <div id="english-terms" class="terms-en"></div>
 
         <div class="back">
             <button onclick="goBack()">Back</button>

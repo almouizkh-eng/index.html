@@ -5,75 +5,240 @@
 <title>الشروط والأحكام | Terms & Conditions</title>
 
 <style>
+    :root {
+        --ink: #203746;
+        --accent: #286477;
+        --accent-dark: #1d4b5c;
+        --accent-soft: #eaf3f5;
+        --line: #d3e0e5;
+        --paper: #ffffff;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         margin: 0;
-        padding: 0;
+        padding: 32px 18px;
         font-family: "Sakkal Majalla", Arial, sans-serif;
-        background: #f7f7f7;
-        line-height: 1.8;
-        font-size: 15px;
+        background:
+            radial-gradient(ellipse at 10% 5%, rgba(40, 100, 119, .10), transparent 34rem),
+            #eef2f4;
+        color: var(--ink);
+        line-height: 1.85;
+        font-size: 18px;
     }
 
     .container {
-        max-width: 900px;
-        margin: auto;
-        background: #ffffff;
-        padding: 25px;
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 42px);
+        background: var(--paper);
+        border: 1px solid #cbd9df;
+        border-top: 6px solid var(--accent);
+        border-radius: 16px;
+        box-shadow: 0 18px 48px rgba(32, 55, 70, .12);
     }
 
     h1, h2 {
         text-align: center;
-        margin-bottom: 10px;
+        color: var(--accent-dark);
+        line-height: 1.35;
+    }
+
+    h1 {
+        margin: 0 0 24px;
+        font-size: clamp(30px, 5vw, 42px);
+        font-weight: 700;
+    }
+
+    h2 {
+        max-width: 860px;
+        margin: 24px auto 28px;
+        padding: 0 12px 16px;
+        font-size: clamp(28px, 4.5vw, 38px);
+        font-weight: 700;
+    }
+
+    h2::after {
+        display: block;
+        width: 76px;
+        height: 4px;
+        margin: 14px auto 0;
+        background: linear-gradient(90deg, #9bbd83, var(--accent));
+        border-radius: 99px;
+        content: "";
     }
 
     .company {
         text-align: center;
-        margin-bottom: 25px;
+        margin-bottom: 28px;
+        padding: 18px 20px;
+        color: var(--accent-dark);
+        background: linear-gradient(135deg, #f3f8f8, #eaf2f4);
+        border: 1px solid var(--line);
+        border-radius: 12px;
         font-weight: bold;
+        font-size: clamp(19px, 2.5vw, 23px);
     }
 
     .lang-select {
         text-align: center;
-        margin-top: 80px;
+        margin: 36px 0 24px;
     }
 
     .lang-select button {
-        font-size: 18px;
-        padding: 12px 40px;
-        margin: 15px;
+        min-width: 140px;
+        font: inherit;
+        font-size: 20px;
+        font-weight: 700;
+        padding: 12px 30px;
+        margin: 10px;
         cursor: pointer;
-        border: none;
-        background-color: #333;
+        border: 1px solid var(--accent);
+        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
         color: #fff;
-        border-radius: 6px;
+        border-radius: 9px;
+        box-shadow: 0 5px 12px rgba(29, 75, 92, .18);
+        transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
     }
 
-    .lang-select button:hover {
-        background-color: #555;
+    .lang-select button:hover,
+    .back button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(29, 75, 92, .22);
     }
 
     .content {
         display: none;
+        animation: page-enter .35s ease both;
+    }
+
+    #english {
+        font-family: "Segoe UI", Arial, sans-serif;
     }
 
     .terms {
+        padding: clamp(20px, 4vw, 36px);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+        color: #293d49;
+        font-size: clamp(17px, 2vw, 19px);
         white-space: pre-line;
+    }
+
+    .terms::first-line {
+        color: var(--accent-dark);
+        font-size: 1.35em;
+        font-weight: 700;
+    }
+
+    #arabic .terms h3,
+    #arabic .terms h4 {
+        color: var(--accent-dark);
+        line-height: 1.6;
+        white-space: normal;
+    }
+
+    #arabic .terms h3 {
+        margin: 30px 0 16px;
+        padding: 12px 16px;
+        background: linear-gradient(90deg, var(--accent-soft), #fff);
+        border-right: 5px solid var(--accent);
+        border-radius: 8px 0 0 8px;
+        font-size: clamp(24px, 3.4vw, 30px);
+    }
+
+    #arabic .terms h4 {
+        margin: 22px 0 12px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--line);
+        font-size: clamp(21px, 3vw, 25px);
     }
 
     .back {
         text-align: center;
-        margin-top: 40px;
+        margin-top: 30px;
     }
 
     .back button {
-        padding: 8px 25px;
-        font-size: 16px;
+        padding: 9px 28px;
+        font: inherit;
+        font-size: 18px;
+        font-weight: 700;
         cursor: pointer;
+        color: var(--accent-dark);
+        background: var(--accent-soft);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    @keyframes page-enter {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 12px;
+            font-size: 17px;
+        }
+
+        .container {
+            padding: 18px 14px;
+            border-radius: 12px;
+        }
+
+        .terms {
+            padding: 18px 15px;
+            font-size: 16px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
     }
 </style>
 
 <script>
+    function formatArabicHeadings() {
+        const terms = document.querySelector("#arabic .terms");
+        if (!terms || terms.dataset.headingsFormatted) return;
+
+        const lines = terms.textContent.split(/\r?\n/);
+        const fragment = document.createDocumentFragment();
+
+        lines.forEach((line, index) => {
+            const heading = line.match(/^\s*(#{1,2})\s+(.+?)\s*$/);
+            if (heading) {
+                const element = document.createElement(heading[1].length === 1 ? "h3" : "h4");
+                element.textContent = heading[2];
+                fragment.appendChild(element);
+            } else {
+                fragment.appendChild(document.createTextNode(line));
+            }
+
+            if (index < lines.length - 1) {
+                fragment.appendChild(document.createElement("br"));
+            }
+        });
+
+        terms.replaceChildren(fragment);
+        terms.dataset.headingsFormatted = "true";
+    }
+
     function showLang(lang) {
+        if (lang === "arabic") formatArabicHeadings();
         document.getElementById("lang-select").style.display = "none";
         document.getElementById(lang).style.display = "block";
     }
@@ -714,53 +879,398 @@
     <!-- المحتوى الإنجليزي -->
     <div id="english" class="content" dir="ltr">
         <div class="company">
-            Sultan Abu Hilal Factory Company  
+            Sultan Saleh Abu Hilal Marble and Stone Factory Company
             <br>
-            CR: 2050077578
+            Commercial Registration No.: 2050077578
+            <br>
+            Kingdom of Saudi Arabia
         </div>
 
-        <h2>Terms and Conditions</h2>
+        <h2>General Terms and Conditions for Sale, Supply, Fabrication and Installation</h2>
 
         <div class="terms">
-The client’s signature, or initiation of ordering, payment, or execution, constitutes an explicit and final acceptance of all terms and conditions stated below, without any objection thereafter. These terms are binding on both parties.
+Introduction and General Acknowledgment
 
-1. Scope of Work  
-The company is committed to supplying and installing marble and granite according to the specifications agreed upon in writing only. Any work, modifications, or additions not explicitly stated in the quotation or contract shall be considered additional work and priced separately. The company is not responsible for any verbal agreements or promises not documented in writing.
+These Terms and Conditions form an integral part of all quotations, invoices, sales orders, supply, fabrication and installation orders, and contracts issued by Sultan Saleh Abu Hilal Marble and Stone Factory Company, hereinafter referred to as the "Company".
 
-2. Prices and Payment  
-The approved prices are those stated in the quotation or contract and do not include any additional work unless explicitly mentioned.  
-The client must pay the agreed-upon down payment before the start of supply, fabrication, or installation.  
-Work will not begin or continue if the client delays payment for any reason.  
-The company reserves the right to suspend work temporarily or permanently in case of non-payment, without any liability.  
-If the client delays payment after work has begun, the company may impose late fees or claim compensation for resulting losses.
+The Client acknowledges that it has reviewed these Terms and Conditions, understood their content, and agreed to them before completing the order, making payment, or commencing execution.
 
-3. Materials and Products  
-Marble and granite are natural materials. The client acknowledges that natural variations may occur. No objections are accepted after fabrication or installation.
+The Client's signature on the quotation, invoice, or contract, its documented electronic consent, or its commencement of payment, receipt of the goods, or request to commence execution shall constitute evidence of its acceptance of the terms associated with the order, provided that these terms were made available to it before the contract was concluded and in accordance with the applicable regulations.
 
-4. Execution and Installation  
-The client must ensure the site is fully prepared before installation.  
-Delays caused by site issues are not the company’s responsibility.
+No oral approval, agreement, or promise shall be construed as an amendment to these Terms and Conditions or as adding any obligation upon the Company, unless it is documented in writing and approved by the person authorized at the Company.
 
-5. Inspection and Claims  
-Inspection occurs upon completion. Any use constitutes final acceptance.
+First: Scope of Work and Nature of the Engagement
+The Company undertakes to provide only the services and products expressly specified in the approved quotation, invoice, or contract, whether the engagement is for the supply of marble, granite, or stone, for fabrication, for installation, or for a combination thereof.
+The engagement shall be for supply only unless the installation item is expressly stated in the quotation, invoice, or contract. The mere sale of materials or their delivery to the site shall not be understood to mean that the Company is obligated to perform installation, fixing, finishing, or any other works.
+The Company's responsibility is limited to the items, quantities, dimensions, specifications, and services recorded in writing in the approved contract documents.
+The contract value does not include any additional works not expressly mentioned, including, by way of example and not limitation:
+Breaking, removal, and demolition.
+Preparation of surfaces, floors, and walls.
+Waterproofing or thermal insulation works.
+Plumbing and electrical works.
+Transport or disposal of waste.
+Modification of openings, walls, or floors.
+Painting or structural treatment works.
+Provision of scaffolding, special equipment, or cranes.
+Re-execution of third parties' work or rectification of their defects.
+Any request to change the scope of work, add quantities or services, or amend the specifications after the contract has been approved shall be deemed additional work. The Company shall not be obligated to perform it unless an additional quotation has been issued and approved in writing by the Client.
+The Company shall not be liable for any promises, undertakings, or oral agreements made by sales representatives, technicians, drivers, or any employee, unless they are documented in a document approved by the Company.
+The Client shall not be entitled to claim services, materials, or works that are not included in the approved documents on the grounds that they were anticipated or implied.
+In the event of a conflict between the contract documents, precedence shall be given to the most recent agreement or contract approved in writing, then to the approved quotation, then to the invoice with respect to the financial details and quantities recorded therein, taking into account any approved special addendum.
 
-6. Cancellation and Returns  
-Refunds and deductions apply exactly as stated in the Arabic version without exception.
+Second: Quotations, Prices, and Taxes
+The approved prices are those stated in the quotation or invoice issued by the Company, and no prices or offers that have not been issued or approved by the Company shall be relied upon.
+Unless expressly stated otherwise, quotations are valid for the period indicated therein, and the Company shall not be bound by the prices after the validity period of the quotation has expired.
+The Company may amend the prices of products and services before the order is approved and accepted. No amendment shall apply to a contract that has already been approved except with the consent of both parties or in the cases provided for by the regulations.
+Value Added Tax and any other applicable taxes or statutory fees shall be added in accordance with the regulations in force, and shall be shown in the tax invoice in accordance with the statutory requirements.
+Prices do not include the costs of transport, lifting, unloading, storage, handling, or delivery to remote locations, unless their inclusion is expressly stated in the quotation or invoice.
+Any additional fees arising from the Client's request, after the order has been approved, to change the delivery location, the delivery date, the method of transport, or the nature of handling shall be borne by the Client where they are known, documented, and approved, or are incumbent upon the Client under the regulations.
+The Company shall not bear price differences resulting from subsequent changes in the prices of raw materials, freight, customs duties, or suppliers' costs with respect to unapproved orders or additional quantities that have not been agreed upon.
+If an obvious material error is discovered in an unapproved quotation or in a price that has not yet been accepted, the Company may correct it before the contract is concluded, with the correction being explained to the Client.
 
-7. Warranty and Liability  
-Warranty covers installation only.
+Third: Orders, Approval, and Specifications
+An order shall not be final until it has been approved by the Company and the payment, data, and specification requirements necessary for execution have been completed.
+The Client shall review all details of the quotation and invoice before approval, including:
+The name and type of the material.
+The country of origin, where specified.
+The color, grade, and finish.
+The thickness and dimensions.
+The quantities and units.
+The measurements and technical details.
+The method of supply and installation.
+The prices and taxes.
+The agreed delivery and execution dates.
+The Client is responsible for the accuracy of the data, information, drawings, and measurements that it provides or approves, and the Company shall not bear the consequences of errors resulting therefrom where the cause of the error is attributable to the Client or its representative.
+The Client may not change the type of material, color, size, thickness, quantity, or finish after procurement, cutting, or fabrication procedures have begun, except with the Company's approval, and shall bear the actual costs and the financial and time consequences resulting from the change.
+Any approval by the Client of a sample, drawing, model, photograph, or dimension shall serve as a reference for approval within the limits of what has been expressly agreed.
+Digital images, catalogs, and small samples are not a guarantee of complete conformity with the final natural product, and the nature of the material and the variation between production batches shall be taken into account.
+The Company does not guarantee exact matching between slabs or between separate supplies unless this has been agreed in writing and is technically feasible.
+The Company may refuse any order that is technically unfeasible, whose materials are not available, or that violates the regulations, suppliers' terms, or safety requirements, and the amounts paid shall be dealt with according to the circumstances and the regulations.
 
-8. Force Majeure  
-The company is not responsible for delays beyond its control.
+Fourth: Materials, Raw Materials, and Natural Variations
+The Client acknowledges that marble, granite, and natural stone are natural materials that by their nature vary from one slab to another, from one shipment to another, and from one part to another within the same slab.
+Possible natural variations include:
+Differences in color shades and gradations.
+Differences in veining, patterns, and natural formations.
+Differences in texture, undulations, and pores.
+Differences in the distribution of natural markings.
+Limited differences in thickness and dimensions within the generally accepted technical tolerances.
+Differences resulting from lighting, photography, and the manner in which samples are displayed.
+Usual natural variations are not defects in the product and do not entitle the Client to reject the goods or to claim compensation, so long as the material conforms to the agreed type, specifications, and grade.
+Samples displayed in the showroom or sent electronically are a means of illustration and approximation, and do not necessarily represent the full appearance of the slab or shipment from which the supply will be made.
+Where the Client requires a particular match in color, veining, pattern direction, or slab layout, this must be stated and approved in writing before purchase, cutting, or fabrication, taking into account the technical capabilities of the natural material.
+The Company does not guarantee exact matching between slabs or between separate supplies unless this has been agreed in writing and is technically feasible.
+The Client is responsible for selecting and approving the material, color, grade, and finish before fabrication or installation begins. A request for change due to a change of mind after approval shall not be accepted, taking into account the Client's statutory rights where there is a defect or non-conformity.
+The Company shall not be liable for any change in color or damage resulting from the use of cleaning materials, acids, chemicals, tools, or treatment methods that are unsuitable for the nature of the stone.
 
-9. Jurisdiction  
-These terms are governed by the laws of Saudi Arabia.
+Fifth: Measurements, Site Survey, Fabrication, and Customization
+The party responsible for taking the final measurements shall be specified in the quotation, the contract, or an approved technical addendum.
+If the Company undertakes the taking of measurements, its responsibility shall be limited to the measurements that have been documented and approved, within the limits of the site conditions and the accessibility of the site at the time of measurement.
+If the Client, the contractor, the consultant, or any other party provides the measurements or drawings, the party providing them shall bear responsibility for their accuracy, completeness, and approval.
+The Client shall review and approve the final measurements and the shop drawings before cutting or fabrication begins, whenever it is requested to do so.
+Once the measurements, design, and materials have been approved and fabrication has begun, the Client may not cancel the order or change the specifications merely because of a change of mind, and any request for change shall be dealt with in accordance with the actual costs and the statutory rights.
+Materials that have been cut, fabricated, prepared, or customized according to the Client's measurements, drawings, or project requirements are customized products, and they are not subject to the right of return merely because of withdrawal from the purchase, where the statutory exception applies, without prejudice to the Client's rights where there is a defect or non-conformity.
+The Company shall not be liable for waste or loss resulting from errors in the measurements, drawings, or modifications provided or approved by the Client.
+If a conflict in the measurements or drawings is discovered before fabrication, the Company may temporarily suspend execution pending receipt of a clarification or a new approval from the Client, and the delivery date shall be reconsidered accordingly.
+The Client may not direct the workers or technicians to change the measurements or to carry out field modifications outside the scope of the approved documents without the written approval of the Company.
 
-10. General Provisions  
-These terms are final and binding.
+Sixth: Payments, Settlement, and Financial Obligations
+The Client shall pay the installments on their due dates and by the means approved and announced by the Company.
+The Company is not obligated to commence procurement, fabrication, supply, or installation before it has received the agreed down payment and the order requirements have been completed.
+The Client's submission of a transfer image or a payment notice shall not constitute conclusive evidence of the Company's receipt of the amount, and payment shall not be recognized until it has been verified that it has actually been posted to the Company's account or its receipt has been confirmed by the approved entity.
+The Client shall pay the outstanding balance in accordance with the payment schedule specified in the quotation, contract, or invoice.
+The Company may suspend or stop the works, supply, fabrication, or delivery where the Client delays the payment of any due installment, after notifying the Client by the agreed means, with the dates being rescheduled according to the duration of the stoppage and its effects.
+A stoppage of work due to non-payment shall not be deemed a breach by the Company of its obligations, and the Company's rights to claim the amounts due, the costs, and the actual damages shall remain in force in accordance with the regulations.
+The Client may not withhold, deduct, or set off any amount due on its own initiative on account of unapproved remarks or claims, without prejudice to its right to claim, in accordance with the regulations, rights whose entitlement is established.
+The Company's acceptance of a partial payment shall not constitute a waiver of the remaining amounts or a change in the payment terms.
+Amounts may not be paid in cash to any representative or employee except through the cash channels and procedures approved by the Company and against an official receipt voucher.
+No receipt or document that was not issued by the Company or approved by it shall be relied upon as proof of payment.
+If there are amounts due from the Client in respect of previous orders, no amounts paid for a new order may be used to settle them or transferred between orders without the written consent of the Company and the Client.
+The Company shall not be liable for delay resulting from rejection by the bank or the payment provider, or from delay in the processing of the payment transaction, where this is not due to an error on the part of the Company.
 
-Acknowledgment  
-I acknowledge full acceptance of these terms without reservation.
+Seventh: Supply, Delivery, Receipt, and Transport
+Supply shall be made in accordance with the quantities, specifications, and delivery location specified in the approved contract documents.
+The Client shall specify the delivery address accurately, provide a suitable location for receiving the goods, and ensure the access of vehicles and equipment and the carrying out of loading and unloading operations.
+The Client, or the person present at the delivery site, shall receive the goods upon their arrival. Receipt of the goods by any person present at the site, whether the Client, one of its employees, the contractor, the site representative, or any person who actually undertakes the receipt, shall be deemed actual receipt of the goods as against the Client, provided that delivery was made to the site specified by the Client or agreed in the order documents.
+The validity of proof of delivery does not require a separate written authorization for the person who received the goods at the site. The Client shall be responsible for organizing the receiving process within its site and for notifying the Company in advance of any special restrictions concerning the persons permitted to receive.
+All available paper and electronic means shall be relied upon to prove delivery and receipt, including:
+Delivery notes and issue vouchers.
+The signature of the recipient at the site.
+Photographs of the goods during loading, during unloading, or after their arrival.
+Photographs of the vehicle or the goods at the delivery site.
+WhatsApp messages, e-mail, and text messages.
+Correspondence exchanged with the Client or its agents or representatives.
+Records of the electronic systems and applications used in the execution of orders.
+Any document, recording, or electronic proof that can be attributed to the transaction in accordance with the regulations.
+If the Company sends photographs of the goods, delivery documents, or notice of their arrival to the Client through the approved means of communication, and the Client does not submit an objection to any apparent shortage, apparent damage, or apparent non-conformity within 24 hours from the date of notifying it and affording it a reasonable opportunity to inspect, this shall constitute a contractual presumption of its acceptance of the apparent condition and the quantities delivered, without prejudice to its right to claim with respect to latent defects or rights that may not be waived under the regulations.
+Receipt of the goods at the site, signing the delivery note, electronic confirmation of receipt, or failure to object to the apparent condition after the Client has been notified and enabled to inspect shall constitute proof that delivery has been carried out, within the limits of what the documents and presumptions establish.
+The Company shall not be liable for damage, loss, or breakage resulting from improper storage, internal transport, handling, loading, or unloading carried out after delivery by the Client, its agents, or any other party.
+If delivery is impossible due to the absence of a recipient, the site not being ready, or refusal to receive without legitimate reason, the Company may reschedule delivery and claim the additional actual costs resulting therefrom.
+The Client shall bear the additional costs of transport, unloading, lifting, handling, and storage if they are not expressly included in the quotation or invoice.
+The signature of the Client or the recipient on the delivery record shall not constitute a waiver of claims relating to latent defects or non-conformity whose entitlement is established in accordance with the regulations.
+The Client shall provide suitable and secure storage space for the goods after receipt, and shall bear responsibility for protecting them from breakage, damage, or exposure to factors affecting their quality.
+
+Eighth: Installation, Execution, and Site Readiness
+In contracts that include installation, the Client shall fully prepare the site before the date specified for execution.
+Site readiness includes, depending on the nature of the work:
+Completion of the necessary structural works.
+Levelness of surfaces, floors, and walls within the technical requirements.
+Completion of the related utilities, plumbing, and electrical works.
+The site being free of obstructions and debris.
+Provision of electricity, water, and lighting.
+Provision of access and movement for technicians and equipment.
+Securing of materials delivered in advance.
+Identification of the work locations and their approval by the responsible officer.
+The Company shall not be liable for defects or damage resulting from weakness of the building, settlement, structural cracks, unevenness of surfaces, errors of the contractor, or the works of other parties.
+If the technicians determine that there is a technical obstacle, a safety hazard, or that the site is not ready, the Company may temporarily stop work and notify the Client until the cause has been remedied.
+The Client shall bear the actual additional costs resulting from repeat visits, waiting, or rescheduling due to the site not being ready or the execution requirements not being provided, where such costs are due and documented.
+The Client shall provide the entry and work permits and the necessary approvals from the project management, the owner, the main contractor, or the competent authorities, unless the contract provides otherwise.
+The Client may not assign additional works to the technicians or direct them to carry out modifications outside the agreed scope without the written approval of the Company.
+The Company shall not be liable for damage to materials resulting from the works of other contractors, labor belonging to the Client, or misuse after installation has been completed.
+The works shall be inspected and reviewed by the Client or its authorized representative upon completion of execution, and any remarks shall be documented, if any.
+The Company is not obligated to repair defects resulting from the works of a third party or from changes made by the Client after execution, except under a separate agreement.
+
+Ninth: Delay, Rescheduling, and Circumstances Beyond Control
+Supply and installation dates shall be as specified in the approved quotation or contract, taking into account any additional periods required for fabrication, shipping, or supply that are agreed upon.
+Execution dates may be affected by the availability of materials, international shipping, customs procedures, port congestion, delays by suppliers or carriers, government restrictions, or transport conditions.
+The Company shall not be liable for delay resulting from causes beyond its actual control, provided that it exercises reasonable care to manage the impact and notifies the Client where possible.
+Possible causes of force majeure, accidents, and exceptional circumstances include: natural disasters, fires, wars, disturbances, epidemics, government decisions, closure of ports or roads, interruption of essential services, and any event that cannot be repelled or foreseen, or whose effects cannot be avoided by reasonable means.
+If the delay is caused by the Client or its representatives, the contractor, the consultant, non-payment, the site not being ready, or delay in approvals, the dates shall be extended by the extent of the effect of the delay and the period necessary to resume execution.
+The Company may reschedule the works to suit operating conditions and the availability of materials, labor, and equipment, after notifying the Client.
+If the force majeure situation continues and the performance of the obligation becomes impossible or not feasible under the regulations, the contract, the amounts paid, and the outstanding obligations shall be dealt with in accordance with the provisions of the regulations and the agreement between the parties.
+
+Tenth: Inspection, Receipt, Objections, and Proof of Delivery
+The Client, or the person who actually receives on its behalf, shall inspect the goods and the works upon delivery or upon completion of installation, and shall verify the quantities, the apparent condition, and the agreed specifications.
+Remarks relating to shortage, apparent damage, differences in quantities, or the external condition of the goods are remarks that must be recorded upon receipt or within 24 hours of notifying the Client of the delivery and enabling it to inspect.
+If the Client does not submit a documented objection within the period specified in the preceding clause, the apparent condition and the quantities received shall in principle be deemed accepted, unless the contrary is proven or the matter relates to a latent defect or a statutory right that may not be waived.
+The Client may not reject the goods on account of natural differences in color, veining, texture, or patterns in marble, granite, and natural stone, where they are within the nature of the material and the approved specifications.
+Claims resulting from the Client's change of mind regarding the color, type, finish, or design, after approval of the sample and specifications and commencement of fabrication, shall not be accepted, unless there is an actual violation of what was agreed.
+In the case of supply to the Client's site or to the project, receipt of the goods by any person who actually undertakes the receipt at the site specified by the Client shall be relied upon, and this shall be proven by the delivery note, photographs, correspondence, or any approved electronic or paper means of proof.
+Photographs sent to the Client at the time of unloading the goods or afterwards, and correspondence showing their arrival, quantities, and condition, are means of proving that delivery was carried out.
+The Client's failure to object after being notified and sent photographs of the goods shall constitute a presumption of acceptance of the apparent condition of the goods, and this shall not prevent the proof of the existence of a shortage, a latent defect, or non-conformity in accordance with the statutory procedures.
+The Company shall not bear the costs of repair or replacement carried out by the Client or a third party without giving the Company a reasonable opportunity to inspect and remedy, where that is possible and does not conflict with statutory rights.
+Remarks shall be documented, remedied, and closed by means of a minute, correspondence, or an approved electronic document.
+All documents, correspondence, photographs, chat records, and electronic notices relating to supply, receipt, objection, or approval are means of proof that are relied upon in accordance with the regulations in force in the Kingdom of Saudi Arabia.
+
+Eleventh: Cancellation, Returns, Re-delivery of Goods, and Refund of Amounts
+First: General Provisions
+All invoice cancellations, returns of goods, and refunds of amounts are subject to this policy, which forms an integral part of the invoice, the quotation, and the contract.
+In determining the Client's eligibility for return and the deduction percentage, the Company relies on the invoice issue date, the date on which the goods left the warehouse, the date on which the goods were actually returned to the warehouse, and their condition upon return.
+A return request shall not be accepted merely because the Client wishes to change its mind, except in accordance with the cases, periods, and conditions specified in this policy and the regulations in force.
+No return shall be approved before the goods have been inspected and verified as meeting the return conditions.
+The original invoice or its number, proof of payment, and all documents necessary to complete the return process must be submitted.
+No returned goods may be deemed accepted merely upon their arrival at the warehouse; rather, they must be inspected and their acceptance approved by the warehouse keeper or the person authorized at the Company.
+
+Second: Cancellation of the Invoice Before the Goods Leave the Warehouse
+
+Case One: Cancellation within less than 24 hours of invoice issuance.
+If the Client issues the invoice and pays its value, then decides to cancel the order within a period of less than 24 hours from the date of invoice issuance, and the goods have not left the Company's warehouses and have not been delivered, allocated, or used, the Client shall be entitled to a refund of the full invoice value without any deduction, after the cancellation has been approved and it has been verified that there are no other financial obligations due from the Client that may lawfully be deducted.
+The amount shall be refunded by the original payment method, whether the payment was made in cash, through point-of-sale terminals, or by bank transfer, in accordance with the refund provisions set out in this section.
+
+Case Two: An invoice whose goods have not left the warehouse after 24 hours have passed.
+If more than 24 hours have passed since the invoice and the goods have not left the warehouse, this alone shall not be an automatic reason to apply the return deduction prescribed for goods that have left the warehouse. The cancellation request shall be dealt with according to the condition of the goods and any preparation, allocation, or actual costs incurred because of the order, and in accordance with the statutory rights of the two parties.
+
+Third: Return of Goods After They Have Left the Warehouse
+
+Case One: Return within one to three business days from the invoice issue date.
+If the Client issues the invoice and receives the goods and they leave the Company's warehouses, then requests their return within a period from one business day up to three (3) business days from the invoice issue date, no percentage shall be deducted from the invoice value, provided that all of the following conditions are met:
+The goods are returned complete and in the original condition in which they left the warehouse.
+The goods have not been used, installed, cut, modified, or damaged.
+There is no breakage, scratch, damage, or shortage in quantities or accessories.
+The original packaging, parcels, wrappers, pallets, or protective means are returned, where they were part of the delivery process.
+The goods are returned to the Company's approved warehouse.
+The goods are inspected by the warehouse keeper, who verifies their soundness and their conformity with their condition when issued.
+The warehouse keeper approves acceptance of the goods and records this in an official return document.
+After these conditions have been met and the return has been approved, the Client shall be entitled to the full value of the returned goods without deduction, and the amount shall be refunded by the original payment method and in accordance with the refund provisions set out in this section.
+
+Case Two: Return after more than three business days and up to seven business days from the invoice issue date.
+If the Client issues the invoice and the goods leave the warehouse, and the Client then requests their return after more than three (3) business days and up to seven (7) business days from the invoice issue date, the Company may, after inspecting the goods and verifying that the return conditions are met, adopt one of the following two options:
+Accept the return of the goods and refund the full invoice value without deduction.
+Accept the return of the goods with a deduction of up to ten percent (10%) of the invoice value, in return for operating, handling, preparation, re-inspection, and re-storage costs, at the Company's discretion and depending on the condition of the goods and the costs resulting from the return, and without conflicting with the Client's statutory rights.
+The determination of the approved option shall fall within the competence of the authorized management at the Company, after reviewing the return request and the warehouse keeper's approval of the condition of the goods.
+The amount shall not be refunded until the return procedures and the financial settlement have been completed, and it shall be refunded by the original payment method and in accordance with the refund provisions.
+
+Case Three: Return after more than seven days from the invoice issue date.
+If the Client issues the invoice and the goods leave the warehouse, and the Client then requests their return after more than seven (7) days, the Company, upon agreeing to accept the return, may deduct fifteen percent (15%) of the value of the goods accepted for return, in return for warehouse services and preparation, loading, unloading, handling, storage, re-inspection, preparation, re-entry of the goods into inventory, and the operating costs associated with the process.
+This deduction shall be applied in accordance with the Company's internal policy and without exceeding the limits permitted by the regulations and the Client's mandatory rights.
+The lapse of seven days does not mean that the Company is obligated to accept the return. Rather, acceptance of the return remains subject to the condition of the goods, their nature, the possibility of their resale, their soundness, and the approval of the competent management, without prejudice to the cases in which the regulations require acceptance of the return or the remedy of the defect or non-conformity.
+
+Fourth: Condition of Returning the Complete Pallet and Non-Acceptance of Partial Return
+If the Client purchases a complete sealed pallet containing a specified number of pieces, slabs, or units, acceptance of its return shall be for the complete pallet with all of its original contents.
+The Company does not accept the return of part of a pallet that was sold and delivered as a complete pallet, where the Client has opened it, separated part of its contents, or used some of its units, and then requests the return of only the remainder.
+Illustrative example: if the Client purchases a sealed pallet containing (102) pieces, and then opens it or takes part of it and wishes to return only (20) pieces or to return the remainder in a fragmented manner, the Company may refuse the partial return request and not accept the returned goods under the optional return policy.
+A condition of returning the pallet is that it be complete in number, contents, packaging, and in the condition in which it left the warehouse, and that the warehouse keeper approve its soundness.
+This condition shall not apply to claims relating to a defect, non-conformity, or shortage upon delivery, or to any case in which the regulations determine the Client's right to remedy or refund.
+
+Fifth: Floor and Storage Fees for Goods Not Collected
+If the Client issues an invoice and pays its value and the goods become ready for collection, and the Client does not remove them from the Company's warehouses within three (3) business days from the invoice issue date, the Company may apply floor and storage fees to the uncollected goods according to the following table:
+Duration for which the goods remain in the warehouse    Storage fee
+From the fourth day up to the fifteenth day from the invoice issue date    SAR 15 per pallet per day
+From the sixteenth day up to the thirtieth day from the invoice issue date    SAR 50 per pallet per day
+The calculation of floor fees begins from the fourth day, and the calculation shall be based on the number of actual pallets present in the Company's warehouses and not collected by the Client.
+No fees shall be calculated for the first three days from the invoice issue date.
+The Client shall pay the floor and storage fees due before collecting the goods or completing any financial settlement relating to the order.
+If the invoice includes more than one type or quantity of goods, the fees shall be calculated according to the number of actual pallets that occupy storage space and remain at the Client's disposal in the Company's warehouses.
+The total floor and storage fees and any deductions associated with the application of this clause shall not exceed fifty percent (50%) of the total invoice value.
+The date on which the goods become ready for collection must be documented and the Client notified thereof through the communication means registered with the Company, and the notice shall be kept with the order documents.
+If the delay in collecting the goods is due to the Company or to the goods not being ready for delivery, the Client shall not be charged storage fees for the delay period that is not attributable to it.
+
+Sixth: Failure to Collect the Goods After Thirty Days
+If thirty (30) days elapse from the invoice issue date and the Client has not collected the goods or removed them from the Company's warehouses, despite their readiness and the Client's notification thereof, the Company may take the necessary contractual measures to address the status of the goods and the financial dues.
+The Company may, after sending a final notice to the Client and granting it a reasonable period to collect the goods and settle the amounts due, dispose of the goods, resell them, exchange them, or re-enter them into inventory, to the extent permitted by the regulations and without conflicting with property rights and contractual obligations.
+If the goods are resold or disposed of in accordance with the statutory procedures, the Client's account shall be settled according to the original invoice value, the amounts due, the storage fees, the actual costs, and the deductions permitted by the regulations, and any remaining balance due to the Client shall be refunded after completion of the settlement.
+If the Client requests replacement of the goods after the thirty-day period has ended, the request shall be subject to the Company's approval and the availability of the goods, and the value of the new order shall be recalculated according to the market prices in force at the time of replacement, and the Client shall bear the price differences and the additional costs due.
+The lapse of the thirty-day period shall not result in the automatic transfer of ownership of the goods to the Company, and they may not be sold or disposed of except under a valid contractual or statutory instrument and notification and settlement procedures that safeguard the rights of both parties.
+
+Seventh: Provisions Specific to the Condition of the Goods upon Return
+The goods must be returned in the same condition in which they left the warehouse, taking into account the nature of the material, its packaging, and its means of protection.
+The warehouse keeper may inspect the goods and verify:
+The number and quantities.
+The soundness of the slabs and pieces.
+The absence of breakage, cracks, scratches, or damage.
+The soundness of the packaging and wrappers.
+The completeness of the pallets and contents.
+The conformity of the item number, type, color, or finish.
+The absence of signs of use, installation, or modification.
+The warehouse keeper may refuse to approve the return if a shortage, damage, or a difference in the condition of the goods from the condition in which they were delivered is established, with the reasons for refusal documented by photographs and an inspection report.
+The warehouse keeper is not authorized to approve refunds or to waive deductions. His authority is limited to inspecting the goods and approving their technical and storage condition, and the final financial approval remains within the competence of the authorized management at the Company.
+An official return document shall be issued showing the returned quantities, the condition of the goods, the date of their return, the name of the person responsible for the inspection, and the result of the approval.
+
+Eighth: Method of Refunding Amounts to the Client
+
+If approval is given to refund the amount in whole or in part, and after determining the net amount due to the Client and applying the deductions and fees due under this policy, the amount shall be refunded by the original payment method, as follows:
+
+A. Cash payment:
+The amount due shall be refunded in cash on the same day on which the return request and the financial settlement are approved, after the return conditions have been met and the goods have been approved by the warehouse keeper where appropriate, and where there are no other dues that must lawfully be deducted.
+
+B. Payment through point-of-sale terminals (card network):
+The amount due shall be refunded by executing a refund transaction on the original payment instrument used for payment, within a period ranging from three (3) to seven (7) business days from the date on which the return request is approved and its documents are completed, taking into account any shorter mandatory statutory period.
+The Company is not obligated to refund the amount in cash or by an alternative bank transfer in place of the original refund transaction, unless the regulations or the payment provider's procedures permit it.
+
+C. Payment by bank transfer:
+The amount due shall be refunded exclusively to the same bank account from which the original transfer to the Company's account was made, and the amount shall not be transferred to another account or to a third party except under a legal justification and acceptable documents.
+The refund shall be executed within a period ranging from three (3) to seven (7) business days from the date on which the return request is approved and the documents are completed, taking into account any shorter mandatory statutory period.
+
+D. Common provisions:
+The invoice, proof of payment, and the necessary documents must be submitted.
+The procedural processing period shall not begin to be calculated merely from the submission of the return request, but from the date on which the request is approved and its requirements are completed, without prejudice to the mandatory statutory deadlines.
+The net amount shall be refunded after deducting the percentages, fees, and dues permitted by the contract and the regulations.
+The refund process shall be documented by a disbursement document, a bank notice, or the point-of-sale refund transaction document.
+The Company shall not be liable for banking delay after the refund has been executed and proof of its sending has been provided, within the limits permitted by the regulations.
+
+Ninth: Priority in Applying the Return Policy
+The return policy shall be applied according to the invoice issue date, the date on which the goods left the warehouse, and the actual date of their return to the warehouse.
+Multiple deductions for the same reason may not be combined in a manner that results in exceeding the limits approved in this policy.
+Floor fees relate to goods that remained in the Company's warehouses and were not collected by the Client, whereas return percentages relate to goods that left the warehouse and were then returned by the Client.
+If storage fees overlap with return deductions, each item shall be settled separately, taking into account the maximum cap on deductions prescribed for floor fees and the statutory limits applicable to each case.
+The Company reserves the right to refuse the optional return of goods that do not meet its conditions, without prejudice to the Client's statutory rights where there is a defect, shortage, or non-conformity.
+The financial management and the competent management shall approve the final documents relating to cancellation, return, and refund of amounts, and no employee or representative has the authority to grant a financial exception, promise a full refund, or waive fees or deductions without the written approval of the authorized management.
+
+Twelfth: Warranty and Liability for Products and Installation
+The Company undertakes the warranty prescribed by the regulations and any additional warranty that is in writing and of specified duration and scope in the contract or invoice.
+If the engagement includes installation works, the contractual warranty shall be limited to the quality of the installation works carried out by the Company in accordance with the approved scope of work, and shall not extend to the works of other parties or to materials or products not covered by a separate written warranty.
+The warranty does not cover damage resulting from:
+Misuse or negligence.
+Breakage, impacts, or the falling of heavy objects.
+Use of unsuitable acids or chemical cleaners.
+Improper storage, transport, or handling after delivery.
+Drilling, breaking, or modification by other parties.
+Settlement, cracks, or structural movements.
+Water leaks, moisture, or environmental factors not connected with a defect in the Company's execution.
+Failure to comply with care and maintenance instructions.
+Any works or repairs carried out by a third party after delivery.
+Natural variation in veining, color, formation, or pores shall not be deemed a defect requiring warranty so long as it is within the nature of the material and the approved specifications.
+The Client shall notify the Company in writing when any defect appears that it believes is covered by the warranty, providing the documents and photographs and allowing inspection.
+The Company may inspect the product or the work and determine the cause of the defect before deciding on the method of remedy, provided that this does not detract from the Client's statutory rights.
+If it is established that the defect arises from the Company's execution or from the product's non-conformity with the agreed specifications, the remedy shall be in accordance with the warranty and the regulations, and may include repair, replacement, or any appropriate statutory remedy depending on the case.
+The warranty may not be construed as a warranty against all damage, misuse, or defects resulting from external factors.
+No statutory rights established for the Client shall lapse by reason of these exceptions.
+
+Thirteenth: Ownership and Financial Dues
+Ownership of goods that have not been paid for in full shall remain with the Company within the limits permitted by the regulations, taking into account the nature of the goods, their transfer to the Client, and the provisions of acquisition and delivery prescribed by the regulations.
+The Client may not dispose of, pledge, sell, or transfer ownership to third parties of goods that have not been paid for, in a manner that violates the Company's statutory and contractual rights.
+Delivery or transport of the goods shall not prejudice the Company's right to claim the outstanding balance.
+If the Client breaches its financial obligations, the Company may claim the amounts due and compensation for the actual damages that are established and due in accordance with the regulations.
+No discount, waiver, or settlement shall be considered effective except with the written approval of the authorized management at the Company.
+The Client shall settle all invoices and payments due on the order before completing any additional orders for which there is no separate credit agreement.
+
+Fourteenth: Liability, Its Limits, and Compensation
+The Company's liability shall be limited to the obligations expressly specified in the approved contract, invoice, or quotation, and to the liabilities prescribed by the regulations.
+The Company shall not be liable for indirect losses, loss of profit, loss of business opportunities, or costs resulting from the stoppage of the Client's project due to delay by other parties, except to the extent prescribed by the regulations or where it is established that they arise from a breach for which the Company bears responsibility.
+The Company shall not be liable for damage resulting from incorrect information, instructions, or drawings provided by the Client, the contractor, or the consultant.
+The Client shall bear responsibility for damage to the goods, the site, or the workers resulting from its instructions that violate the technical requirements or safety conditions.
+If the Client, its representatives, or its agents cause direct material damage to the Company, its property, or its workforce, the Company may claim compensation for the established actual damage in accordance with the regulations.
+No provision of these Terms shall be construed as exempting the Company from liability for fraud or gross error, or from liabilities from which exemption is not permitted by the regulations.
+
+Fifteenth: Safety and Access to Sites and Projects
+The Client shall provide a safe and suitable work environment for the technicians and workers, and shall notify the Company of any known hazards at the site.
+The Client shall obtain the permits necessary for the entry of workers, vehicles, and equipment to the site, unless otherwise agreed in writing.
+The Company or its representatives may refuse to enter a site that is unsafe or does not meet the basic safety requirements.
+The Company shall not be liable for delay resulting from denial of entry, failure to issue permits, or failure to meet the site requirements.
+The Client shall not interfere with safety procedures or require the workers to perform work outside their specialization or in violation of the Company's instructions.
+The party causing the damage shall bear responsibility for damage resulting from its violation of the safety requirements, in accordance with the regulations.
+
+Sixteenth: Correspondence, Notices, and Proof of Approvals
+Correspondence and notices relating to the order shall be made through the contact details registered in the quotation, invoice, or contract, or through the electronic channels approved by the Company.
+The Client shall update its contact details, address, and the details of the person authorized to receive and approve.
+Electronic approvals, documented correspondence, order records, and approved attachments shall be conclusive evidence of what was agreed, in accordance with the regulations governing evidence and electronic transactions.
+No oral amendment to quantities, prices, specifications, or execution dates shall be relied upon.
+Material amendments must be issued by the Client or its authorized representative and approved by the Company in writing.
+The Company shall retain the documents, invoices, correspondence, and approval records necessary to prove transactions and obligations in accordance with the requirements of the regulations.
+
+Seventeenth: Confidentiality and Intellectual Property
+Quotations, designs, drawings, shop drawings, and technical files prepared by the Company shall remain its property, unless a written agreement provides otherwise.
+The Client may not copy, publish, or reuse the Company's designs, files, or technical information for commercial purposes, or provide them to third parties, without the Company's written approval, taking into account the rights prescribed by the regulations.
+Both parties shall maintain the confidentiality of commercial, technical, and financial information that is not publicly available and that is exchanged in connection with the engagement, unless disclosure is required by the regulations.
+
+Eighteenth: Force Majeure and Exceptional Circumstances
+Non-performance or delay shall not be deemed a contractual breach if it arises from force majeure or an event beyond the reasonable control of the affected party, in accordance with the statutory provisions.
+These cases include natural disasters, wars, disturbances, government closures, epidemics, serious accidents, supply chain disruptions, port closures, customs restrictions, and any similar events.
+The Company shall notify the Client of the event and its expected effects where possible.
+Dates shall be extended by the duration of the disruption and the effects necessary to resume execution.
+If performance becomes impossible or the contract is materially affected due to the continuation of the event, obligations and amounts shall be settled in accordance with the provisions of the regulations and the agreement between the parties.
+
+Nineteenth: Complaints, Dispute Resolution, and Jurisdiction
+The Client must submit any complaint or claim in writing to the Company, stating the invoice or contract number, the subject of the claim, and the supporting documents.
+The Company shall seek to examine, verify, and address complaints according to the nature of the case, the warranty, and the regulations.
+The submission of a complaint shall not exempt the Client from paying undisputed amounts that are due under the contract.
+The parties shall seek to resolve any dispute arising from the interpretation or performance of these Terms amicably whenever possible.
+If an amicable settlement is not possible, jurisdiction shall lie with the judicial authority or the authority competent under the regulations in the Kingdom of Saudi Arabia, according to the type of dispute and the rules of jurisdiction.
+These Terms and the contracts concluded under them shall be governed by the laws and regulations in force in the Kingdom of Saudi Arabia.
+
+Twentieth: General and Final Provisions
+These Terms and Conditions form an integral part of all transactions and contracts between the Company and the Client, once they have been made available to the Client and accepted in accordance with the statutory procedures.
+No provision of these Terms may be amended with respect to an existing order except by a written agreement approved by both parties, unless the regulations require otherwise.
+The Company may update these Terms and Conditions for future orders and contracts, provided that the updated version is published and made available to clients before contracting, without retroactive effect on existing contracts.
+If any provision of these Terms is found to be void or unenforceable, this shall not affect the validity of the remaining provisions, to the extent permitted by the regulations.
+The Company's failure to exercise any of its rights, or its delay in claiming any of them, shall not be deemed a waiver thereof.
+The Company's acceptance of performance of part of an obligation, its acceptance of a partial payment, or its granting of an additional grace period shall not be deemed a waiver of its other rights.
+The Client may not transfer its contractual obligations or rights to another party without the written consent of the Company, unless the regulations provide otherwise.
+These Terms shall be interpreted so as to achieve the performance of the contract and the protection of the legitimate rights of both parties, and so as not to conflict with the regulations in force.
+The Arabic language shall be the reference language in interpreting these Terms in the event that a version translated into another language is prepared, within the limits permitted by the regulations and unless the parties agree otherwise.
+
+Client Acknowledgment and Consent
+
+I, the Client or the representative of the contracting entity, acknowledge that I:
+Have reviewed all the terms and conditions contained in this document and understood their content.
+Have reviewed the quotation, the invoice, the specifications, the quantities, the measurements, the prices, the taxes, and the payment, supply, and installation terms.
+Understand the nature of marble, granite, and natural stone and the natural variations that may appear in color, veining, and formation.
+Bear responsibility for the accuracy of the data, measurements, and drawings that I have provided or approved.
+Agree to the cancellation, return, and refund policy set out in this document, taking into account statutory rights and obligations.
+Acknowledge that any agreement or amendment that is not documented and approved by the Company does not create any additional obligation upon it.
+Agree to consider these terms part of the contract concluded between me and the Company.
+
+Client / Entity Name: ............................................
+
+ID No. / Commercial Registration No.: ....................................
+
+Invoice / Contract No.: ............................................
+
+Date: ............................................................
+
+Signature / Electronic Consent: ...................................
+
+Name of the Company's Authorized Representative: ....................................
         </div>
 
         <div class="back">
